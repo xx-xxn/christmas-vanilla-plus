@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Vanilla+ · 마인크래프트 크리스마스 리소스팩</title>
+<meta name="description" content="바닐라의 모습은 지키고 분위기만 크리스마스로 바꾸는 Minecraft Java 26.3 리소스팩 프로젝트. 개발 진행 상황과 완성된 디자인을 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0f2b22; --pine-2:#142923; --pine-3:#1d3b31; --line:#2f5546;
+  --berry:#c9433a; --gold:#f0c36a; --snow:#f6faf7; --frost:#a9dbe8; --mute:#b7cbc2;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--pine);color:var(--snow);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* 상단 메뉴 */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,43,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{font:700 1.1rem var(--serif);color:var(--snow);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.95rem}
+.top nav a:hover{color:var(--snow);background:var(--pine-3)}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;padding:72px 0 0;background:linear-gradient(180deg,#0a1f19 0%,var(--pine) 100%)}
+.hero::before{content:"";position:absolute;inset:-200px 0 0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(3px 3px at 110px 90px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 20px,#dff3f8 98%,transparent),radial-gradient(2px 2px at 70px 150px,#fff 98%,transparent);
+  background-size:230px 200px;animation:snow 28s linear infinite}
+@keyframes snow{to{background-position:-60px 200px}}
+.hero .wrap{position:relative;text-align:center}
+.hero h1{margin:0;font:700 clamp(2.6rem,8vw,5.2rem)/1.05 var(--serif);letter-spacing:.01em}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{margin:20px auto 0;max-width:34em;font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 0;padding:0;list-style:none}
+.chips li{padding:4px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--snow);background:rgba(29,59,49,.7)}
+.hero img.stage{margin:36px auto 0;width:min(1100px,100%);height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.ground{height:34px;background:var(--snow);border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-26px;position:relative}
+
+/* 공통 섹션 */
+section{padding:80px 0 0}
+h2{margin:0 0 8px;font:700 clamp(1.7rem,4vw,2.3rem)/1.25 var(--serif)}
+.sub{margin:0 0 32px;color:var(--mute);max-width:40em}
+.snow{background:var(--snow);color:#17332a}
+.snow .sub{color:#3f5f53}
+.snow section:first-child{padding-top:56px}
+
+/* 진행 상황 */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{border-radius:14px;padding:22px;border:1px solid}
+.col h3{margin:0 0 14px;font:700 1.1rem var(--serif);display:flex;align-items:center;gap:8px}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.col li{padding:3px 12px;border-radius:8px;font-size:.93rem}
+.col.done{background:#e3f1e8;border-color:#a9d3b8}.col.done li{background:#fff;border:1px solid #b9dbc6}
+.col.review{background:#e4f2f7;border-color:#a9d0dc}.col.review li{background:#fff;border:1px solid #b6d8e3}
+.col.planned{background:#fbf3e2;border-color:#e4cf9c;border-style:dashed}.col.planned li{background:#fff;border:1px dashed #d9c07f}
+.col .dot{width:12px;height:12px;border-radius:50%}
+.done .dot{background:#2e8b57}.review .dot{background:#3c9ab8}.planned .dot{background:#d9a23a}
+.note{margin-top:18px;font-size:.93rem;color:#3f5f53}
+
+/* 갤러리 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:500 .95rem var(--sans);color:var(--snow);background:var(--pine-3);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-pressed="true"]{background:var(--berry);border-color:var(--berry)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{margin:0;background:var(--pine-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.l{grid-column:span 12}.card.m{grid-column:span 6}.card.s{grid-column:span 3}
+.card button{all:unset;display:block;cursor:zoom-in;padding:10px;flex:1}
+.card button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.card img{width:100%;height:auto;margin:auto;max-height:640px;object-fit:contain}
+.card.s img,.card.m img{max-height:300px}
+.card figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:.93rem}
+.tag{flex:none;font-size:.78rem;padding:1px 10px;border-radius:999px;border:1px solid}
+.tag.done{color:#8fe0b0;border-color:#3d7a58}.tag.review{color:var(--frost);border-color:#4a8497}
+.gnote{margin:24px 0 0;font-size:.9rem;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(5,15,11,.88)}
+dialog img{max-height:84vh;width:auto;margin:auto;background:var(--pine-2);border-radius:10px}
+dialog p{text-align:center;margin:10px 0 0;color:var(--snow)}
+dialog form{text-align:center;margin-top:8px}
+dialog form button{font:500 .95rem var(--sans);padding:8px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+
+/* 앞으로의 계획 */
+.rgroup{margin:0 0 36px}
+.rgroup h3{margin:0 0 14px;font:700 1.3rem var(--serif)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.plan{background:var(--pine-3);border:1px dashed var(--gold);border-radius:14px;padding:22px}
+.plan h4{margin:0 0 8px;font:700 1.1rem var(--serif);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.plan h4 small{font:500 .78rem var(--sans);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.plan p{margin:0 0 10px;color:#e3eee8}
+.plan .open{margin:0;font-size:.9rem;color:var(--frost)}
+
+footer{margin-top:88px;padding:36px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer p{margin:0 0 8px;max-width:48em}
+
+@media (max-width:860px){.board{grid-template-columns:1fr}.card.s{grid-column:span 6}}
+@media (max-width:620px){.card.m{grid-column:span 12}.top nav a{padding:8px 8px;font-size:.88rem}.brand{font-size:1rem}section{padding-top:60px}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Christmas Vanilla+</a>
+  <nav aria-label="페이지 메뉴"><a href="#progress">진행 상황</a><a href="#gallery">갤러리</a><a href="#roadmap">앞으로의 계획</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <h1>Christmas <span>Vanilla+</span></h1>
+    <p class="lead">바닐라의 모습은 그대로, 분위기만 크리스마스로. 문과 상자부터 도구, 조명까지 하나의 겨울 톤으로 다시 그린 리소스팩입니다.</p>
+    <ul class="chips" id="chips"></ul>
+    <img class="stage" src="assets/img/hero.png" width="1600" height="620" alt="크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴">
+  </div><div class="ground" aria-hidden="true"></div></div>
+
+  <div class="snow"><div class="wrap">
+    <section id="progress">
+      <h2>개발 진행 상황</h2>
+      <p class="sub">지금 어디까지 만들었는지 세 단계로 나눠 보여 줍니다.</p>
+      <div class="board" id="board"></div>
+      <p class="note">“검수 완료”는 파일 점검을 마쳤다는 뜻이며, 게임 안에서 확인한 것은 아닙니다.</p>
+    </section>
+  </div></div>
+
+  <div class="wrap">
+    <section id="gallery">
+      <h2>갤러리</h2>
+      <p class="sub">이미 만든 블록과 아이템의 완성된 모습입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
+      <div class="grid" id="grid"></div>
+      <p class="gnote">실제로 제작한 텍스처 PNG로 만든 미리보기이며, 게임 화면을 캡처한 것은 아닙니다.</p>
+    </section>
+
+    <section id="roadmap">
+      <h2>앞으로의 계획</h2>
+      <p class="sub">아래 내용은 모두 기획 단계이며 아직 구현되지 않았습니다. 정해지지 않은 부분은 그대로 적어 두었습니다.</p>
+      <div id="plans"></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>리소스팩 설치 파일은 아직 공개하지 않습니다. 사용한 텍스처의 재배포 조건을 확인한 뒤 안내하겠습니다.</p>
+  <p>Minecraft는 Mojang Studios와 Microsoft의 상표입니다. 이 프로젝트는 공식 프로젝트가 아니며 Mojang·Microsoft와 관련이 없습니다.</p>
+</div></footer>
+
+<dialog id="lb" aria-label="이미지 크게 보기"><img alt=""><p></p><form method="dialog"><button>닫기</button></form></dialog>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var S=window.SITE, L=S.statusLabel, $=function(id){return document.getElementById(id)};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+  $('chips').appendChild(el('li','',S.version));
+  $('chips').appendChild(el('li','','Fabric 서버용'));
+
+  S.progress.forEach(function(g){
+    var c=el('div','col '+g.status), h=el('h3'); h.appendChild(el('span','dot')); h.appendChild(document.createTextNode(L[g.status]));
+    var u=el('ul'); g.items.forEach(function(i){u.appendChild(el('li','',i))}); c.append(h,u); $('board').appendChild(c);
+  });
+
+  var cur='all', tabs=$('tabs'), grid=$('grid'), lb=$('lb');
+  function renderTabs(){
+    tabs.textContent='';
+    [{id:'all',label:'전체'}].concat(S.gallery).forEach(function(c){
+      var b=el('button','',c.label); b.type='button'; b.setAttribute('aria-pressed',String(c.id===cur));
+      b.onclick=function(){cur=c.id;renderTabs();renderGrid()}; tabs.appendChild(b);
+    });
+  }
+  function renderGrid(){
+    grid.textContent='';
+    S.gallery.forEach(function(cat){
+      if(cur!=='all'&&cur!==cat.id) return;
+      cat.images.forEach(function(im){
+        var f=el('figure','card '+(im.size||'m')), b=el('button'), i=el('img');
+        b.type='button'; b.setAttribute('aria-label',im.caption+' 크게 보기');
+        i.src='assets/img/gallery/'+im.src; i.alt=im.alt||im.caption; i.loading='lazy'; b.appendChild(i);
+        b.onclick=function(){lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.querySelector('p').textContent=im.caption;lb.showModal()};
+        var cp=el('figcaption'); cp.appendChild(el('span','',im.caption)); cp.appendChild(el('span','tag '+cat.status,L[cat.status]));
+        f.append(b,cp); grid.appendChild(f);
+      });
+    });
+  }
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+  renderTabs(); renderGrid();
+
+  S.roadmap.forEach(function(g){
+    var w=el('div','rgroup'); w.appendChild(el('h3','',g.group)); var c=el('div','cards');
+    g.cards.forEach(function(k){
+      var p=el('article','plan'), h=el('h4','',k.title); h.appendChild(el('small','','기획 중 · 미구현'));
+      p.append(h,el('p','',k.text),el('p','open',k.open)); c.appendChild(p);
+    });
+    w.appendChild(c); $('plans').appendChild(w);
+  });
+})();
+</script>
+</body>
+</html>
