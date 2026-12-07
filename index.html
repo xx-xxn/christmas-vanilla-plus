@@ -81,19 +81,18 @@ dialog p{text-align:center;margin:10px 0 0}
 dialog form{text-align:center;margin-top:8px}
 dialog form button{font:500 .95rem var(--sans);padding:8px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
 
-/* 설치 묶음: 실제 ZIP 검증 전에는 직접 다운로드 버튼을 노출하지 않습니다. */
-.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.dl-card{padding:19px;border:1px solid var(--line);border-radius:14px;background:var(--pine-3);display:flex;flex-direction:column}
-.dl-card.is-main{grid-column:1/-1;border:2px solid var(--gold);background:linear-gradient(135deg,#214b38,var(--pine-3))}
-.dl-card h3{margin:2px 0 7px;font:700 1.25rem var(--serif)}
-.dl-card p{margin:0 0 9px}
-.dl-kind{font-size:.84rem;font-weight:700;color:var(--gold)}
-.dl-meta{font-size:.84rem;color:var(--frost)}
-.dl-card .btn{align-self:flex-start;margin-top:auto}
-.dl-pending{border-color:var(--line);color:var(--mute);cursor:not-allowed;opacity:.86}
-.dl-note{padding-top:12px;font-size:.83rem;color:var(--mute)}
-.dl-source{display:inline-block;align-self:flex-start;font-size:.86rem;color:var(--frost);text-underline-offset:3px}
-@media (max-width:620px){.dl-grid{grid-template-columns:1fr}.dl-card.is-main{grid-column:auto}}
+/* 현재 제작 내역을 보여주는 갤러리형 소개 카드: 다운로드 기능 없음 */
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.work-card{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--pine-3);display:flex;flex-direction:column}
+.work-card.featured{grid-column:1/-1;border:2px solid var(--gold);background:linear-gradient(135deg,#214b38,var(--pine-3))}
+.work-card h3{margin:2px 0 9px;font:700 1.3rem var(--serif)}
+.work-card p{margin:0 0 10px}
+.work-kind{font-size:.86rem;color:var(--gold);font-weight:700}
+.work-version{display:inline-block;font:500 .83rem var(--sans);color:var(--frost);margin-left:8px}
+.work-points{margin:8px 0 12px;padding-left:20px;color:#e3eee8}
+.work-points li{margin:3px 0}
+.work-note{font-size:.85rem;color:var(--mute)}
+@media(max-width:620px){.work-grid{grid-template-columns:1fr}.work-card.featured{grid-column:auto}}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .plan{background:var(--pine-3);border:1px dashed var(--gold);border-radius:14px;padding:20px}
 .plan h3{margin:0 0 8px;font:700 1.1rem var(--serif);display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -113,7 +112,7 @@ footer p{margin:0 0 8px;max-width:48em}
 </div></header>
 <main class="wrap" id="app"></main>
 <footer><div class="wrap">
-  <p>리소스팩 설치 파일은 아직 공개하지 않습니다. 사용한 텍스처의 재배포 조건을 확인한 뒤 안내하겠습니다. 신규 서버 콘텐츠는 개발 기획이며 구현 완료를 의미하지 않습니다.</p>
+  <p>이 사이트는 Christmas Vanilla+ 제작 과정과 앞으로의 개발 계획을 소개하는 페이지입니다. 서버·강설·마을 작업물과 기획 단계의 콘텐츠를 구분해 안내합니다.</p>
   <p>Minecraft는 Mojang Studios와 Microsoft의 상표입니다. 이 프로젝트는 공식 프로젝트가 아니며 Mojang·Microsoft와 관련이 없습니다.</p>
 </div></footer>
 <dialog id="lb" aria-label="이미지 크게 보기"><img alt=""><p></p><form method="dialog"><button>닫기</button></form></dialog>
@@ -145,30 +144,25 @@ footer p{margin:0 0 8px;max-width:48em}
     return u;
   }
 
-  function downloadSection(){
-    var section=el('section','box'), cards=el('div','dl-grid');
+  function workSection(){
+    var section=el('section','box'), cards=el('div','work-grid');
     section.append(
-      el('h2','','서버 설치 파일 · 배포 안내'),
-      el('p','lead',(S.environment||S.version)+' · 기본 설치 / 별도 추가 / 선택 월드')
+      el('h2','','현재까지 제작한 주요 작업물'),
+      el('p','lead',(S.environment||S.version)+' · 제공된 작업 내역 기준')
     );
-    (S.downloads||[]).forEach(function(item){
-      var c=el('article','dl-card'+(item.featured?' is-main':''));
-      c.append(el('p','dl-kind',item.kind),el('h3','',item.title),el('p','',item.desc));
-      if(item.verified===true && item.zip_url && /\.zip(?:[?#]|$)/i.test(item.zip_url)){
-        var a=link(item.zip_url,'btn','ZIP 다운로드');
-        // 같은 출처의 파일에만 download 속성을 사용합니다. 새 탭은 열지 않습니다.
-        if(!/^https?:\/\//i.test(item.zip_url))a.setAttribute('download',item.filename||'');
-        c.appendChild(a);
-      }else{
-        c.append(
-          el('span','btn dl-pending','ZIP 직접 다운로드 확인 중'),
-          el('p','dl-note','제공된 배포 안내는 확인했지만, 이 저장소에 실제 ZIP 파일이 아직 업로드·검증되지 않았습니다.')
-        );
-        if(item.sourcePage)c.appendChild(link(item.sourcePage,'dl-source','기존 배포 안내 페이지 보기 (ZIP 직접 링크 아님)'));
-      }
+    (S.workPackages||[]).forEach(function(item){
+      var c=el('article','work-card'+(item.featured?' featured':''));
+      var h=el('h3','',item.title);
+      h.appendChild(el('span','work-version',item.version));
+      c.append(el('p','work-kind',item.category),h,el('p','',item.summary));
+      var list=el('ul','work-points');
+      (item.highlights||[]).forEach(function(point){list.appendChild(el('li','',point))});
+      c.appendChild(list);
+      if(item.note)c.appendChild(el('p','work-note',item.note));
       cards.appendChild(c);
     });
     section.appendChild(cards);
+    section.appendChild(el('p','note','현재 공개된 내용은 제공받은 제작·배포본 설명을 토대로 정리했습니다. 실제 ZIP 구성과 인게임 동작을 이 사이트에서 검증한 것은 아닙니다.'));
     return section;
   }
 
@@ -176,12 +170,12 @@ footer p{margin:0 0 8px;max-width:48em}
     var h=$('head');h.textContent='';
     var t=el('h1','',S.title);t.tabIndex=-1;h.append(t,el('p','sub','진행현황'),el('p','meta',[S.version,date()].filter(Boolean).join(' · ')));
     var a=$('app');a.textContent='';
-    a.appendChild(downloadSection());
+    a.appendChild(workSection());
     var b=el('section','box'),rp=el('div','rp');
     b.append(el('h2','','리소스팩'),el('p','lead',S.resourcepack.desc));
     var img=el('img');img.src='assets/img/hero.png';img.alt='크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴';img.width=1600;img.height=620;
     rp.append(img,progress());b.append(rp,link('#resourcepack','btn','리소스팩 이미지 보기'));a.appendChild(b);
-    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','광질과 농사, 낚시로 재화를 모아 NPC와 거래하고, 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·펫 4종을 함께 만들어 가는 연말 서버를 기획하고 있습니다. 새로운 기능은 실제 구현되기 전까지 모두 기획 단계로 안내합니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
+    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','광질과 농사, 낚시로 재화를 모아 NPC와 거래하고, 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·펫 4종을 함께 만들어 가는 연말 서버를 기획하고 있습니다. 위에 소개한 시즌 서버·강설·초기 마을은 전달받은 작업물 설명이며, 이 문단의 신규 생활 콘텐츠는 별도 기획 단계입니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
     [['commands','편의 기능'],['mods','시즌 콘텐츠']].forEach(function(k){
       var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','기획 단계 · 실제 구현 및 인게임 테스트 전입니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
     document.title=S.title+' · 진행현황';
