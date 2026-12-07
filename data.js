@@ -10,42 +10,38 @@ window.SITE = {
     { status: "review", items: ["조명 v0.7", "발광석 v0.17"] },
     { status: "planned", items: ["나뭇잎", "유리", "양털·카펫", "케이크·양초"] }
   ],
-  /* 다운로드: 실제 ZIP 원본을 업로드·검증하기 전까지 직접 다운로드 링크를 생성하지 않습니다.
-     검증된 ZIP이 downloads/ 에 올라오면 verified:true, zip_url, filename을 설정해 주세요. */
+  /* 제공받은 현재 작업물 소개. 실제 ZIP 배포/검증 기능은 의도적으로 제공하지 않습니다. */
   environment: "Minecraft Java 26.3 · Paper · Java 25",
-  downloads: [
+  workPackages: [
     {
       id: "season",
-      kind: "기본 설치",
-      title: "시즌 서버 v0.3.0",
-      desc: "ChristmasCore 플러그인과 시즌 리소스팩이 포함된 기본 설치 묶음입니다.",
+      category: "시즌 서버 기반",
+      title: "시즌 서버",
+      version: "v0.3.0",
       featured: true,
-      verified: false,
-      zip_url: null,
-      filename: null,
-      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/christmas-vanillaplus-v0.3.0.html"
+      summary: "ChristmasCore 플러그인과 크리스마스 시즌 리소스팩으로 구성한 서버 기본 작업물입니다.",
+      highlights: ["ChristmasCore 플러그인", "Christmas Vanilla+ 시즌 리소스팩", "반야생 경제 서버 구축의 기본 구성"],
+      note: "세부 명령어·경제 기능의 구현 범위는 별도로 확인 중입니다."
     },
     {
       id: "snow",
-      kind: "별도 추가 기능",
-      title: "지속 강설 v1.2",
-      desc: "오버월드 지속 강설, 최대 4겹 적설, 강·바다 수면 결빙을 적용하는 별도 설치 묶음입니다.",
+      category: "겨울 환경 기능",
+      title: "지속 강설",
+      version: "v1.2",
       featured: false,
-      verified: false,
-      zip_url: null,
-      filename: null,
-      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/xmas-snow-v1.2.html"
+      summary: "겨울의 분위기를 유지하는 별도 환경 시스템 작업물입니다.",
+      highlights: ["오버월드 전체 지속 강설", "최대 4겹 적설", "강·바다 수면 결빙"],
+      note: "게임 내 성능 및 적용 결과는 별도 검수가 필요합니다."
     },
     {
       id: "village",
-      kind: "선택 다운로드",
-      title: "마을 월드 v0.1.0",
-      desc: "현재 만들어 둔 크리스마스 트리와 상점가가 포함된 마을 월드입니다. 추후 월드에딧으로 직접 건축할 예정입니다.",
+      category: "월드 건축",
+      title: "크리스마스 마을",
+      version: "v0.1.0",
       featured: false,
-      verified: false,
-      zip_url: null,
-      filename: null,
-      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/christmas-village-v0.1.0.html"
+      summary: "트리와 상점가를 중심으로 구성한 크리스마스 마을 초기 월드입니다.",
+      highlights: ["크리스마스 트리", "마을 상점가", "월드에딧을 활용한 추가 건축 예정"],
+      note: "초기 건축본이며 마을 전체가 완성된 상태는 아닙니다."
     }
   ],
   /* ---------- 리소스팩: tabs의 각 항목이 탭 하나입니다. size: l(가로 전체) / m(절반) ---------- */
