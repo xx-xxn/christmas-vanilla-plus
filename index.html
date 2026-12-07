@@ -81,6 +81,19 @@ dialog p{text-align:center;margin:10px 0 0}
 dialog form{text-align:center;margin-top:8px}
 dialog form button{font:500 .95rem var(--sans);padding:8px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
 
+/* 설치 묶음: 실제 ZIP 검증 전에는 직접 다운로드 버튼을 노출하지 않습니다. */
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dl-card{padding:19px;border:1px solid var(--line);border-radius:14px;background:var(--pine-3);display:flex;flex-direction:column}
+.dl-card.is-main{grid-column:1/-1;border:2px solid var(--gold);background:linear-gradient(135deg,#214b38,var(--pine-3))}
+.dl-card h3{margin:2px 0 7px;font:700 1.25rem var(--serif)}
+.dl-card p{margin:0 0 9px}
+.dl-kind{font-size:.84rem;font-weight:700;color:var(--gold)}
+.dl-meta{font-size:.84rem;color:var(--frost)}
+.dl-card .btn{align-self:flex-start;margin-top:auto}
+.dl-pending{border-color:var(--line);color:var(--mute);cursor:not-allowed;opacity:.86}
+.dl-note{padding-top:12px;font-size:.83rem;color:var(--mute)}
+.dl-source{display:inline-block;align-self:flex-start;font-size:.86rem;color:var(--frost);text-underline-offset:3px}
+@media (max-width:620px){.dl-grid{grid-template-columns:1fr}.dl-card.is-main{grid-column:auto}}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .plan{background:var(--pine-3);border:1px dashed var(--gold);border-radius:14px;padding:20px}
 .plan h3{margin:0 0 8px;font:700 1.1rem var(--serif);display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -132,10 +145,38 @@ footer p{margin:0 0 8px;max-width:48em}
     return u;
   }
 
+  function downloadSection(){
+    var section=el('section','box'), cards=el('div','dl-grid');
+    section.append(
+      el('h2','','서버 설치 파일 · 배포 안내'),
+      el('p','lead',(S.environment||S.version)+' · 기본 설치 / 별도 추가 / 선택 월드')
+    );
+    (S.downloads||[]).forEach(function(item){
+      var c=el('article','dl-card'+(item.featured?' is-main':''));
+      c.append(el('p','dl-kind',item.kind),el('h3','',item.title),el('p','',item.desc));
+      if(item.verified===true && item.zip_url && /\\.zip(?:[?#]|$)/i.test(item.zip_url)){
+        var a=link(item.zip_url,'btn','ZIP 다운로드');
+        // 같은 출처의 파일에만 download 속성을 사용합니다. 새 탭은 열지 않습니다.
+        if(!/^https?:\\/\\//i.test(item.zip_url))a.setAttribute('download',item.filename||'');
+        c.appendChild(a);
+      }else{
+        c.append(
+          el('span','btn dl-pending','ZIP 직접 다운로드 확인 중'),
+          el('p','dl-note','제공된 배포 안내는 확인했지만, 이 저장소에 실제 ZIP 파일이 아직 업로드·검증되지 않았습니다.')
+        );
+        if(item.sourcePage)c.appendChild(link(item.sourcePage,'dl-source','기존 배포 안내 페이지 보기 (ZIP 직접 링크 아님)'));
+      }
+      cards.appendChild(c);
+    });
+    section.appendChild(cards);
+    return section;
+  }
+
   function home(){
     var h=$('head');h.textContent='';
     var t=el('h1','',S.title);t.tabIndex=-1;h.append(t,el('p','sub','진행현황'),el('p','meta',[S.version,date()].filter(Boolean).join(' · ')));
     var a=$('app');a.textContent='';
+    a.appendChild(downloadSection());
     var b=el('section','box'),rp=el('div','rp');
     b.append(el('h2','','리소스팩'),el('p','lead',S.resourcepack.desc));
     var img=el('img');img.src='assets/img/hero.png';img.alt='크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴';img.width=1600;img.height=620;
