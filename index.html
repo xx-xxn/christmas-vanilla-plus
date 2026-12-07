@@ -132,15 +132,22 @@ footer p{margin:0 0 8px;max-width:48em}
       var u=el('ul');g.items.forEach(function(i){u.appendChild(el('li','',i))});s.append(h,u);w.appendChild(s)});
     return w;
   }
+  function cardStatus(k){
+    return k.status==='tested'?{klass:'done',label:'2인 로컬 검수'}:
+      k.status==='review'?{klass:'review',label:'제작 · 일부 검수'}:
+      {klass:'plan',label:'예정'};
+  }
   function plans(cards){
     var w=el('div','plans');
-    cards.forEach(function(k){var p=el('article','plan'),h=el('h3','',k.title);h.appendChild(el('span','tag plan','추후 작업 · 미구현'));
+    cards.forEach(function(k){var p=el('article','plan'),h=el('h3','',k.title),st=cardStatus(k);
+      h.appendChild(el('span','tag '+st.klass,st.label));
       p.append(h,el('p','',k.text),el('p','open',k.open));w.appendChild(p)});
     return w;
   }
   function mini(cards){
     var u=el('ul','mini');
-    cards.forEach(function(k){var l=el('li');l.append(el('span','',k.title),el('span','tag plan','추후 작업'));u.appendChild(l)});
+    cards.forEach(function(k){var l=el('li'),st=cardStatus(k);
+      l.append(el('span','',k.title),el('span','tag '+st.klass,st.label));u.appendChild(l)});
     return u;
   }
 
@@ -162,7 +169,7 @@ footer p{margin:0 0 8px;max-width:48em}
       cards.appendChild(c);
     });
     section.appendChild(cards);
-    section.appendChild(el('p','note','현재 공개된 내용은 제공받은 제작·배포본 설명을 토대로 정리했습니다. 실제 ZIP 구성과 인게임 동작을 이 사이트에서 검증한 것은 아닙니다.'));
+    section.appendChild(el('p','note','시즌 v0.3.0 ZIP 구성과 포함된 2인 로컬 테스트 기록을 확인했습니다. 인게임 동작은 이 사이트 제작 과정에서 다시 실행한 것이 아니며, 20인 환경은 별도 검수 대상입니다.'));
     return section;
   }
 
@@ -175,9 +182,9 @@ footer p{margin:0 0 8px;max-width:48em}
     b.append(el('h2','','리소스팩'),el('p','lead',S.resourcepack.desc));
     var img=el('img');img.src='assets/img/hero.png';img.alt='크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴';img.width=1600;img.height=620;
     rp.append(img,progress());b.append(rp,link('#resourcepack','btn','리소스팩 이미지 보기'));a.appendChild(b);
-    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','광질과 농사, 낚시로 재화를 모아 NPC와 거래하고, 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·펫 4종을 함께 만들어 가는 연말 서버를 기획하고 있습니다. 위에 소개한 시즌 서버·강설·초기 마을은 전달받은 작업물 설명이며, 이 문단의 신규 생활 콘텐츠는 별도 기획 단계입니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
+    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','시즌 서버 v0.3.0에는 ChristmasCore 경제·농사·낚시·NPC 거래 시스템과 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·장식용 펫 4종의 리소스가 포함돼 있습니다. 첨부된 검수 기록에 따르면 2인 로컬 환경에서 주요 기능 일부를 확인했고, 전 품목 테스트 및 20인 부하 검수는 아직 남았습니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
     [['commands','편의 기능'],['mods','시즌 콘텐츠']].forEach(function(k){
-      var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','기획 단계 · 실제 구현 및 인게임 테스트 전입니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
+      var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','현재 개발과 검수 상태를 구분해 공개합니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
     document.title=S.title+' · 진행현황';
   }
 

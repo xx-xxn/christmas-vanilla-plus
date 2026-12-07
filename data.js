@@ -2,13 +2,13 @@
    status: "done" = 확인 완료 / "review" = 파일 검수 완료, 인게임 확인 전 / "planned" = 예정 */
 window.SITE = {
   title: "연말 크리스마스 서버",
-  version: "Minecraft Java 26.3",
+  version: "Minecraft Java 26.3 · Paper · Java 25",
   updated: "2026-12-07", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
-  statusLabel: { done: "확인 완료", review: "검수 완료 · 인게임 확인 전", planned: "예정" },
+  statusLabel: { done: "확인 완료", review: "제작 파일 확인 · 추가 검수 전", planned: "예정" },
   progress: [
     { status: "done", items: ["문", "상자·보관함", "갑옷·장비", "무기·도구", "작업대", "대장장이 작업대", "화로", "용광로", "훈연기", "모루·숫돌", "통 v0.2", "책장 v0.5", "일반·영혼 랜턴 v0.2", "구리 랜턴 v0.1"] },
-    { status: "review", items: ["조명 v0.7", "발광석 v0.17"] },
-    { status: "planned", items: ["나뭇잎", "유리", "양털·카펫", "케이크·양초"] }
+    { status: "review", items: ["조명 v0.7", "발광석 v0.17", "시즌 리소스팩 v0.3.0 · 신규 아이템 모델 75종", "크리스마스 양털·색유리·양초·케이크·비컨·종"] },
+    { status: "planned", items: ["나뭇잎", "카펫"] }
   ],
   /* 제공받은 현재 작업물 소개. 실제 ZIP 배포/검증 기능은 의도적으로 제공하지 않습니다. */
   environment: "Minecraft Java 26.3 · Paper · Java 25",
@@ -21,7 +21,7 @@ window.SITE = {
       featured: true,
       summary: "ChristmasCore 플러그인과 크리스마스 시즌 리소스팩으로 구성한 서버 기본 작업물입니다.",
       highlights: ["ChristmasCore 플러그인", "Christmas Vanilla+ 시즌 리소스팩", "반야생 경제 서버 구축의 기본 구성"],
-      note: "세부 명령어·경제 기능의 구현 범위는 별도로 확인 중입니다."
+      note: "ZIP 내부 검수 문서에서 로컬 2인 접속·NPC 광산 상점 거래·귀환·세이브권·치장 일부·무료 이벤트 동작을 확인했습니다. 전체 20인 환경은 미검증입니다."
     },
     {
       id: "snow",
@@ -47,7 +47,7 @@ window.SITE = {
   /* ---------- 리소스팩: tabs의 각 항목이 탭 하나입니다. size: l(가로 전체) / m(절반) ---------- */
   resourcepack: {
     desc: "Christmas Vanilla+ · 바닐라의 모습은 지키고 분위기만 크리스마스로 바꾼 리소스팩입니다.",
-    note: "실제로 제작한 텍스처 PNG로 만든 미리보기이며, 게임 화면을 캡처한 것은 아닙니다.",
+    note: "시즌 v0.3.0 첫 번째 이미지는 실제 2인 로컬 테스트에서 촬영한 게임 화면입니다. 다른 이미지는 포함된 실제 텍스처·모델로 만든 미리보기이며, 인게임 촬영이나 전종 게임 검수를 뜻하지 않습니다.",
     tabs: [
       { id: "blocks", label: "블럭", images: [
         { src: "doors.png", caption: "문 18종", alt: "크리스마스 장식이 붙은 문 18종", size: "l", status: "done" },
@@ -60,7 +60,9 @@ window.SITE = {
         { src: "ws-smoker.png", caption: "훈연기", alt: "꺼진 훈연기와 켜진 훈연기", size: "m", status: "done" },
         { src: "ws-barrel.png", caption: "통 v0.2", alt: "닫힌 통과 열린 통", size: "m", status: "done" },
         { src: "shelves-four.png", caption: "책장 v0.5 · 네 방향 디자인", alt: "네 방향 책장", size: "l", status: "done" },
-        { src: "shelves-carved.png", caption: "조각된 책장 (빈 칸 / 채운 예시)", alt: "조각된 책장", size: "m", status: "done" } ]},
+        { src: "shelves-carved.png", caption: "조각된 책장 (빈 칸 / 채운 예시)", alt: "조각된 책장", size: "m", status: "done" },
+        { src: "season-wool-v030.png", caption: "시즌 리소스팩 v0.3.0 · 겨울 양털 16색", alt: "겨울 패턴의 16종 양털 블록 완성 형태 미리보기", size: "l", status: "review" },
+        { src: "season-glass-v030.png", caption: "시즌 리소스팩 v0.3.0 · 색유리 16색", alt: "겨울 색유리 16종을 블록 형태로 보여주는 미리보기", size: "l", status: "review" } ]},
       { id: "lights", label: "조명", images: [
         { src: "lanterns-main.png", caption: "랜턴 · 영혼 랜턴 v0.2", alt: "솔잎 장식 랜턴과 서리 장식 영혼 랜턴", size: "l", status: "done" },
         { src: "lanterns-copper.png", caption: "구리 랜턴 v0.1 · 산화 4단계", alt: "구리 랜턴 산화 4단계", size: "m", status: "done" },
@@ -76,30 +78,40 @@ window.SITE = {
         { src: "tools.png", caption: "재질별 도구 42종과 특수 도구", alt: "재질별 도구와 특수 도구", size: "l", status: "done" } ]},
       { id: "entities", label: "엔티티", images: [
         { src: "storage-boats.png", caption: "상자 보트 · 뗏목 · 광산 수레", alt: "상자 보트와 광산 수레", size: "l", status: "done" } ]},
-      { id: "mobs", label: "몹", images: [], empty: "아직 만들지 않았습니다. 몬스터와 NPC는 추후 작업입니다." }
+      { id: "season", label: "시즌 v0.3.0", images: [
+        { src: "season-ingame-v030.jpg", caption: "시즌 서버 v0.3.0 · 실제 로컬 플레이 화면 (산타 모자·얼음 곡괭이·눈사람 펫)", alt: "실제 게임 화면에서 산타 모자와 얼음 곡괭이, 꼬마 눈사람 펫을 착용한 플레이어", size: "l", status: "done" },
+        { src: "season-crops-v030.png", caption: "겨울 농작물 6종 · 완성 아이템 및 성장 모델 미리보기", alt: "서리딸기·눈꽃 양배추·겨울무·설탕열매·겨울대파·별빛 완두", size: "l", status: "review" },
+        { src: "season-fish-v030.png", caption: "겨울 어종 6종 · 완성 아이템", alt: "눈송이 송어·얼음 빙어·오로라 연어·크리스마스 잉어·서리 가자미·북극 은어", size: "l", status: "review" },
+        { src: "season-cosmetics-v030.png", caption: "치장 16종 · 머리·날개·가방·공중 장식 3D 모델 미리보기", alt: "서로 다른 모델을 가진 크리스마스 치장품 16종", size: "l", status: "review" },
+        { src: "season-pets-v030.png", caption: "장식용 펫 4종 · 비전투 동행 모델", alt: "꼬마 눈사람·미니 순록·북극여우·선물 정령", size: "l", status: "review" },
+        { src: "season-tool-skins-v030.png", caption: "도구 스킨 10종 · 픽셀 아이템", alt: "겨울 테마의 곡괭이·도끼·삽·괭이·낚싯대·검 스킨", size: "l", status: "review" },
+        { src: "season-utilities-v030.png", caption: "마을 귀환서 · 인벤토리 세이브권 · 무료 룰렛권", alt: "서버 생활과 이벤트에 사용하는 세 가지 신규 아이템", size: "l", status: "review" }
+      ] }
     ]
   },
-  /* ---------- 서버 운영 기획: 실제 로컬 구현물과 구분해 표시 ---------- */
+  /* 시즌 0.3.0 ZIP 내부의 docs/verification.md 기준.
+     'tested' = 로컬 2인 확인, 'review'=제작 파일 확인·일부 검수, 'planned'=향후 계획. */
   commands: {
-    desc: "최대 20명 이하의 시즌 서버에서 사용할 편의 기능 구상입니다. Paper 플러그인 또는 Skript 기반으로 검토하며 모두 구현 확인 전입니다.",
+    desc: "ChristmasCore v0.3.0에 포함된 서버 편의 기능입니다. 확인된 로컬 2인 테스트와 추가 검수 범위를 구분합니다.",
     cards: [
-      { title: "/tpa · 수락 · 거절", text: "플레이어 간 이동 요청 및 응답. 기존 서버 명령어 구상이며 Paper 환경에서 구현 방식을 검토합니다.", open: "세부 권한·재사용 대기시간·상태는 미정입니다." },
-      { title: "/cc", text: "황금당근 지급 편의 명령어 구상.", open: "지급량과 제한은 미정입니다." },
-      { title: "마을 귀환서", text: "사용하면 공용 크리스마스 마을 스폰으로 돌아가는 소비형 아이템. 개인 귀환서와 개인 귀환 지점 등록서는 제작 범위에서 제외합니다.", open: "이동 지연·사용 제한·가격은 미정입니다." },
-      { title: "인벤토리 세이브권", text: "사망 시 1회 소지품을 보호하는 소비형 아이템.", open: "소모 시점·보호 범위 및 다른 플러그인과의 충돌을 검증해야 합니다." }
+      { title: "/tpa · /tpaccept · /tpdeny", status: "tested", text: "플레이어 간 이동 요청·수락·거절. 2인 로컬 클라이언트에서 요청과 수락 후 실제 이동을 확인했습니다.", open: "20인 동시 접속 및 서버 운영 환경 검수는 별도입니다." },
+      { title: "/balance · NPC 거래", status: "tested", text: "눈꽃 코인 잔액 표시와 광산 상점 거래. 석탄 2개 판매(6코인)와 철괴 1개 구매(12코인), 잔액 복원 테스트를 확인했습니다.", open: "다른 상점 품목과 장기 경제 밸런스는 검증이 필요합니다." },
+      { title: "마을 귀환서", status: "tested", text: "마을 스폰으로 이동하는 소비형 아이템. 귀환 성공 시 2장 중 1장 소모를 확인했습니다.", open: "월드별 정책 및 악용 방지 검수는 계속 진행합니다." },
+      { title: "인벤토리 세이브권", status: "tested", text: "사망 시 조건에 따라 자동 소비해 인벤토리를 보호합니다. 로컬 테스트에서 실제 아이템 보존을 확인했습니다.", open: "다른 사망 처리 플러그인과의 충돌은 검수 대상입니다." },
+      { title: "/치장 · /펫", status: "review", text: "옷장과 동행 펫 선택 기능. 산타 모자·꼬마 눈사람 착용과 다른 클라이언트에서의 모델 표시, 로그아웃 시 엔티티 정리를 확인했습니다.", open: "나머지 치장·펫 전종의 자세/시야/성능 검수는 진행 전입니다." }
     ]
   },
   mods: {
-    desc: "당초 Fabric 모드로 기획했던 기능과 새로운 시즌 콘텐츠입니다. 현재 서버 방향은 클라이언트 모드 설치 없는 Paper·플러그인·Skript 우선이며, 아래 항목은 실제 구현이 확인되지 않았습니다.",
+    desc: "Paper용 ChristmasCore v0.3.0 및 시즌 리소스팩으로 제작된 내용입니다. 일부 기능은 2인 로컬 테스트 완료, 나머지는 개별 게임 검수가 필요합니다.",
     cards: [
-      { title: "경제 · NPC 상점", text: "광석 채굴, 농사, 낚시로 획득한 아이템을 NPC에게 판매하고 서버 재화로 물품을 구매하는 반야생 경제.", open: "가격·구매 제한·경제 밸런스와 플러그인 선정은 검토 중입니다." },
-      { title: "겨울 농작물 6종", text: "기존 농사에 더해 서로 다른 외형·성장 단계·수확물을 갖는 겨울 작물 여섯 종을 기획했습니다.", open: "모든 작물은 신규 텍스처 제작 및 실제 성장·수확 동작 구현 전입니다." },
-      { title: "겨울 어종 6종", text: "기존 낚시에 신규 겨울 어종 여섯 종을 추가하고 NPC 판매 콘텐츠로 연결합니다.", open: "낚시 확률·판매가·특수 효과는 미정입니다." },
-      { title: "치장품 16종", text: "머리 4종, 날개 4종, 가방 4종, 풍선·공중 장식 4종. 손 소품은 제외하며, 제공된 cosmetic.zip의 Skript 시스템 재사용을 검토합니다.", open: "각 치장은 독립적인 3D 모델과 텍스처가 필요하며 기존 시스템의 Paper 호환성 검증이 선행돼야 합니다." },
-      { title: "도구 스킨 10종 · 장식용 펫 4종", text: "도구 성능을 바꾸지 않는 개별 스킨과, 전투 및 수집에 관여하지 않는 동행 펫을 기획했습니다.", open: "착용·표시·동행 방식은 최적화와 함께 검증할 계획입니다." },
-      { title: "크리스마스 선물 룰렛", text: "이벤트 참여로 얻는 무료 추첨권을 활용하는 시즌 수집 콘텐츠. 현금이나 서버 재화 베팅을 전제로 하지 않습니다.", open: "보상 목록·확률·중복 보상 규칙은 미정입니다." },
-      { title: "조각된 책장 장식 · 신규 동물", text: "과거 Fabric 모드로 검토한 기능입니다. 조각된 책장 소품 연출 및 신규 동물은 Paper 환경에서 가능성부터 재검토합니다.", open: "현재 시즌의 확정 개발 범위로 표시하지 않습니다." },
-      { title: "서버 최적화", text: "20명 이하의 소규모 서버를 대상으로 드롭 아이템 정리, 성능 측정, 엔티티 수 관리 및 백업 체계를 마련합니다.", open: "실제 성능 개선 수치는 측정 전이며 정리 주기와 보호 정책은 미정입니다." }
+      { title: "ChristmasCore v0.3.0 · 서버 기본 구성", status: "tested", text: "Paper 26.3 빌드 273 · Java 25.0.5.1에서 2인 로컬 접속, 순정 클라이언트의 시즌 리소스팩 적용과 서버 기초 검수를 기록했습니다.", open: "20인 부하 테스트와 실제 운영 서버 검증 전입니다." },
+      { title: "경제 · NPC 상점 4종", status: "review", text: "광물·농사·낚시·잡화 상점 구조와 눈꽃 코인 거래를 구현했습니다. 광물 상점에서 판매/구매 테스트를 확인했습니다.", open: "상점별 모든 품목 및 밸런스 검증은 별도입니다." },
+      { title: "겨울 농작물 6종", status: "review", text: "서리딸기 등 겨울 작물 6종의 수확물·씨앗·성장 단계 모델이 포함됐습니다. 서리딸기는 심기, 4단계 성장, 재시작 후 복원, 수확을 테스트했습니다.", open: "나머지 5종의 개별 재배·성장 플레이는 추가 검수 대상입니다." },
+      { title: "겨울 어종 6종", status: "review", text: "겨울 어종 여섯 종의 신규 아이템 텍스처·모델과 바닐라 낚시 성공 시 확률 등장 시스템을 포함했습니다.", open: "어종별 장기 어획률과 NPC 판매 경제는 추가 검증이 필요합니다." },
+      { title: "치장품 16종 · 도구 스킨 10종", status: "review", text: "머리·날개·가방·공중 장식 모델 16종과 도구 스킨 10종이 시즌 팩에 포함됩니다. 산타 모자 착용과 얼음 곡괭이 스킨 적용을 테스트했습니다. 손 소품은 없습니다.", open: "나머지 모델 착용·모든 자세·작업대 조합은 추가 검수 대상입니다." },
+      { title: "장식용 펫 4종", status: "review", text: "꼬마 눈사람·미니 순록·북극여우·선물 정령 모델과 플레이어 동행 시스템이 포함됐습니다. 꼬마 눈사람 착용을 2인 로컬 환경에서 확인했습니다.", open: "전 종의 위치 보정과 부하 검수는 추가로 필요합니다." },
+      { title: "무료 크리스마스 룰렛 · 공동 트리 이벤트", status: "tested", text: "본인 무료 룰렛권 발급·1회 사용·재사용 방지와 공동 트리 등록·참여·중복 참여 방지를 확인했습니다.", open: "장기 이용과 실제 서버 인원 환경은 검수 예정입니다." },
+      { title: "서버 최적화 · 월드 백업", status: "review", text: "테스트 서버 종료 후 백업/압축 해제 및 플레이어 데이터 복원을 검수했습니다. 서버 실행 중 백업 요청은 거부합니다.", open: "20인 동시 접속 부하, 드롭 아이템 정책과 운영 환경 검수는 미완료입니다." }
     ]
   }
 };
