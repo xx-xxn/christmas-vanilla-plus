@@ -4,7 +4,7 @@ window.SITE = {
   title: "연말 크리스마스 서버",
   version: "Minecraft Java 26.3 · Paper · Java 25",
   updated: "2026-12-07", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
-  statusLabel: { done: "확인 완료", review: "검수 완료 · 인게임 확인 전", planned: "예정" },
+  statusLabel: { done: "확인 완료", review: "제작 파일 확인 · 추가 검수 전", planned: "예정" },
   progress: [
     { status: "done", items: ["문", "상자·보관함", "갑옷·장비", "무기·도구", "작업대", "대장장이 작업대", "화로", "용광로", "훈연기", "모루·숫돌", "통 v0.2", "책장 v0.5", "일반·영혼 랜턴 v0.2", "구리 랜턴 v0.1"] },
     { status: "review", items: ["조명 v0.7", "발광석 v0.17", "시즌 리소스팩 v0.3.0 · 신규 아이템 모델 75종", "크리스마스 양털·색유리·양초·케이크·비컨·종"] },
