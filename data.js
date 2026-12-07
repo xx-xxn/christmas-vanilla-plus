@@ -21,7 +21,7 @@ window.SITE = {
       featured: true,
       summary: "ChristmasCore 플러그인과 크리스마스 시즌 리소스팩으로 구성한 서버 기본 작업물입니다.",
       highlights: ["ChristmasCore 플러그인", "Christmas Vanilla+ 시즌 리소스팩", "반야생 경제 서버 구축의 기본 구성"],
-      note: "세부 명령어·경제 기능의 구현 범위는 별도로 확인 중입니다."
+      note: "ZIP 내부 검수 문서에서 로컬 2인 접속·NPC 광산 상점 거래·귀환·세이브권·치장 일부·무료 이벤트 동작을 확인했습니다. 전체 20인 환경은 미검증입니다."
     },
     {
       id: "snow",
@@ -47,7 +47,7 @@ window.SITE = {
   /* ---------- 리소스팩: tabs의 각 항목이 탭 하나입니다. size: l(가로 전체) / m(절반) ---------- */
   resourcepack: {
     desc: "Christmas Vanilla+ · 바닐라의 모습은 지키고 분위기만 크리스마스로 바꾼 리소스팩입니다.",
-    note: "실제로 제작한 텍스처 PNG로 만든 미리보기이며, 게임 화면을 캡처한 것은 아닙니다.",
+    note: "시즌 v0.3.0 첫 번째 이미지는 실제 2인 로컬 테스트에서 촬영한 게임 화면입니다. 다른 이미지는 포함된 실제 텍스처·모델로 만든 미리보기이며, 인게임 촬영이나 전종 게임 검수를 뜻하지 않습니다.",
     tabs: [
       { id: "blocks", label: "블럭", images: [
         { src: "doors.png", caption: "문 18종", alt: "크리스마스 장식이 붙은 문 18종", size: "l", status: "done" },
@@ -60,7 +60,9 @@ window.SITE = {
         { src: "ws-smoker.png", caption: "훈연기", alt: "꺼진 훈연기와 켜진 훈연기", size: "m", status: "done" },
         { src: "ws-barrel.png", caption: "통 v0.2", alt: "닫힌 통과 열린 통", size: "m", status: "done" },
         { src: "shelves-four.png", caption: "책장 v0.5 · 네 방향 디자인", alt: "네 방향 책장", size: "l", status: "done" },
-        { src: "shelves-carved.png", caption: "조각된 책장 (빈 칸 / 채운 예시)", alt: "조각된 책장", size: "m", status: "done" } ]},
+        { src: "shelves-carved.png", caption: "조각된 책장 (빈 칸 / 채운 예시)", alt: "조각된 책장", size: "m", status: "done" },
+        { src: "season-wool-v030.png", caption: "시즌 리소스팩 v0.3.0 · 겨울 양털 16색", alt: "겨울 패턴의 16종 양털 블록 완성 형태 미리보기", size: "l", status: "review" },
+        { src: "season-glass-v030.png", caption: "시즌 리소스팩 v0.3.0 · 색유리 16색", alt: "겨울 색유리 16종을 블록 형태로 보여주는 미리보기", size: "l", status: "review" } ]},
       { id: "lights", label: "조명", images: [
         { src: "lanterns-main.png", caption: "랜턴 · 영혼 랜턴 v0.2", alt: "솔잎 장식 랜턴과 서리 장식 영혼 랜턴", size: "l", status: "done" },
         { src: "lanterns-copper.png", caption: "구리 랜턴 v0.1 · 산화 4단계", alt: "구리 랜턴 산화 4단계", size: "m", status: "done" },
@@ -76,7 +78,15 @@ window.SITE = {
         { src: "tools.png", caption: "재질별 도구 42종과 특수 도구", alt: "재질별 도구와 특수 도구", size: "l", status: "done" } ]},
       { id: "entities", label: "엔티티", images: [
         { src: "storage-boats.png", caption: "상자 보트 · 뗏목 · 광산 수레", alt: "상자 보트와 광산 수레", size: "l", status: "done" } ]},
-      { id: "season", label: "시즌 v0.3.0", images: [], empty: "신규 아이템과 치장 모델의 이미지 준비 중입니다." }
+      { id: "season", label: "시즌 v0.3.0", images: [
+        { src: "season-ingame-v030.jpg", caption: "시즌 서버 v0.3.0 · 실제 로컬 플레이 화면 (산타 모자·얼음 곡괭이·눈사람 펫)", alt: "실제 게임 화면에서 산타 모자와 얼음 곡괭이, 꼬마 눈사람 펫을 착용한 플레이어", size: "l", status: "done" },
+        { src: "season-crops-v030.png", caption: "겨울 농작물 6종 · 완성 아이템 및 성장 모델 미리보기", alt: "서리딸기·눈꽃 양배추·겨울무·설탕열매·겨울대파·별빛 완두", size: "l", status: "review" },
+        { src: "season-fish-v030.png", caption: "겨울 어종 6종 · 완성 아이템", alt: "눈송이 송어·얼음 빙어·오로라 연어·크리스마스 잉어·서리 가자미·북극 은어", size: "l", status: "review" },
+        { src: "season-cosmetics-v030.png", caption: "치장 16종 · 머리·날개·가방·공중 장식 3D 모델 미리보기", alt: "서로 다른 모델을 가진 크리스마스 치장품 16종", size: "l", status: "review" },
+        { src: "season-pets-v030.png", caption: "장식용 펫 4종 · 비전투 동행 모델", alt: "꼬마 눈사람·미니 순록·북극여우·선물 정령", size: "l", status: "review" },
+        { src: "season-tool-skins-v030.png", caption: "도구 스킨 10종 · 픽셀 아이템", alt: "겨울 테마의 곡괭이·도끼·삽·괭이·낚싯대·검 스킨", size: "l", status: "review" },
+        { src: "season-utilities-v030.png", caption: "마을 귀환서 · 인벤토리 세이브권 · 무료 룰렛권", alt: "서버 생활과 이벤트에 사용하는 세 가지 신규 아이템", size: "l", status: "review" }
+      ] }
     ]
   },
   /* 시즌 0.3.0 ZIP 내부의 docs/verification.md 기준.
