@@ -154,10 +154,10 @@ footer p{margin:0 0 8px;max-width:48em}
     (S.downloads||[]).forEach(function(item){
       var c=el('article','dl-card'+(item.featured?' is-main':''));
       c.append(el('p','dl-kind',item.kind),el('h3','',item.title),el('p','',item.desc));
-      if(item.verified===true && item.zip_url && /\\.zip(?:[?#]|$)/i.test(item.zip_url)){
+      if(item.verified===true && item.zip_url && /\.zip(?:[?#]|$)/i.test(item.zip_url)){
         var a=link(item.zip_url,'btn','ZIP 다운로드');
         // 같은 출처의 파일에만 download 속성을 사용합니다. 새 탭은 열지 않습니다.
-        if(!/^https?:\\/\\//i.test(item.zip_url))a.setAttribute('download',item.filename||'');
+        if(!/^https?:\/\//i.test(item.zip_url))a.setAttribute('download',item.filename||'');
         c.appendChild(a);
       }else{
         c.append(
