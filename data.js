@@ -10,6 +10,44 @@ window.SITE = {
     { status: "review", items: ["조명 v0.7", "발광석 v0.17"] },
     { status: "planned", items: ["나뭇잎", "유리", "양털·카펫", "케이크·양초"] }
   ],
+  /* 다운로드: 실제 ZIP 원본을 업로드·검증하기 전까지 직접 다운로드 링크를 생성하지 않습니다.
+     검증된 ZIP이 downloads/ 에 올라오면 verified:true, zip_url, filename을 설정해 주세요. */
+  environment: "Minecraft Java 26.3 · Paper · Java 25",
+  downloads: [
+    {
+      id: "season",
+      kind: "기본 설치",
+      title: "시즌 서버 v0.3.0",
+      desc: "ChristmasCore 플러그인과 시즌 리소스팩이 포함된 기본 설치 묶음입니다.",
+      featured: true,
+      verified: false,
+      zip_url: null,
+      filename: null,
+      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/christmas-vanillaplus-v0.3.0.html"
+    },
+    {
+      id: "snow",
+      kind: "별도 추가 기능",
+      title: "지속 강설 v1.2",
+      desc: "오버월드 지속 강설, 최대 4겹 적설, 강·바다 수면 결빙을 적용하는 별도 설치 묶음입니다.",
+      featured: false,
+      verified: false,
+      zip_url: null,
+      filename: null,
+      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/xmas-snow-v1.2.html"
+    },
+    {
+      id: "village",
+      kind: "선택 다운로드",
+      title: "마을 월드 v0.1.0",
+      desc: "현재 만들어 둔 크리스마스 트리와 상점가가 포함된 마을 월드입니다. 추후 월드에딧으로 직접 건축할 예정입니다.",
+      featured: false,
+      verified: false,
+      zip_url: null,
+      filename: null,
+      sourcePage: "https://glowstone-v010-download.scholarlyotter2.chatgpt.site/christmas-village-v0.1.0.html"
+    }
+  ],
   /* ---------- 리소스팩: tabs의 각 항목이 탭 하나입니다. size: l(가로 전체) / m(절반) ---------- */
   resourcepack: {
     desc: "Christmas Vanilla+ · 바닐라의 모습은 지키고 분위기만 크리스마스로 바꾼 리소스팩입니다.",
