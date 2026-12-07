@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>연말 크리스마스 서버 · 진행현황</title>
-<meta name="description" content="연말 크리스마스 서버의 리소스팩, 명령어, 모드 진행현황을 카테고리별로 확인하세요.">
+<title>Christmas Vanilla+ · 시즌 서버 개발현황</title>
+<meta name="description" content="Christmas Vanilla+ 연말 크리스마스 반야생 경제 서버. 리소스팩 갤러리와 신규 작물·어종·치장·펫·NPC 경제 개발 계획을 확인하세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ footer p{margin:0 0 8px;max-width:48em}
 </div></header>
 <main class="wrap" id="app"></main>
 <footer><div class="wrap">
-  <p>리소스팩 설치 파일은 아직 공개하지 않습니다. 사용한 텍스처의 재배포 조건을 확인한 뒤 안내하겠습니다.</p>
+  <p>리소스팩 설치 파일은 아직 공개하지 않습니다. 사용한 텍스처의 재배포 조건을 확인한 뒤 안내하겠습니다. 신규 서버 콘텐츠는 개발 기획이며 구현 완료를 의미하지 않습니다.</p>
   <p>Minecraft는 Mojang Studios와 Microsoft의 상표입니다. 이 프로젝트는 공식 프로젝트가 아니며 Mojang·Microsoft와 관련이 없습니다.</p>
 </div></footer>
 <dialog id="lb" aria-label="이미지 크게 보기"><img alt=""><p></p><form method="dialog"><button>닫기</button></form></dialog>
@@ -109,7 +109,7 @@ footer p{margin:0 0 8px;max-width:48em}
 <script>
 (function(){
   var S=window.SITE,L=S.statusLabel,$=function(i){return document.getElementById(i)};
-  var V={resourcepack:'리소스팩',commands:'명령어',mods:'모드'}, tab=null;
+  var V={resourcepack:'리소스팩',commands:'편의 기능',mods:'시즌 콘텐츠'}, tab=null;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function link(h,c,x){var a=el('a',c,x);a.href=h;return a}
   function date(){var d=(S.updated||'').split('-');return d.length===3?'마지막 업데이트 '+d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':''}
@@ -140,8 +140,9 @@ footer p{margin:0 0 8px;max-width:48em}
     b.append(el('h2','','리소스팩'),el('p','lead',S.resourcepack.desc));
     var img=el('img');img.src='assets/img/hero.png';img.alt='크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴';img.width=1600;img.height=620;
     rp.append(img,progress());b.append(rp,link('#resourcepack','btn','리소스팩 이미지 보기'));a.appendChild(b);
-    [['commands','명령어'],['mods','모드']].forEach(function(k){
-      var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','추후 작업 · 아직 구현하지 않았습니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
+    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','광질과 농사, 낚시로 재화를 모아 NPC와 거래하고, 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·펫 4종을 함께 만들어 가는 연말 서버를 기획하고 있습니다. 새로운 기능은 실제 구현되기 전까지 모두 기획 단계로 안내합니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
+    [['commands','편의 기능'],['mods','시즌 콘텐츠']].forEach(function(k){
+      var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','기획 단계 · 실제 구현 및 인게임 테스트 전입니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
     document.title=S.title+' · 진행현황';
   }
 
