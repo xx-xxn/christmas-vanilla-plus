@@ -182,7 +182,7 @@ footer p{margin:0 0 8px;max-width:48em}
     b.append(el('h2','','리소스팩'),el('p','lead',S.resourcepack.desc));
     var img=el('img');img.src='assets/img/hero.png';img.alt='크리스마스 장식이 더해진 작업대, 대장장이 작업대, 상자, 잭오랜턴, 랜턴';img.width=1600;img.height=620;
     rp.append(img,progress());b.append(rp,link('#resourcepack','btn','리소스팩 이미지 보기'));a.appendChild(b);
-    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','시즌 서버 v0.3.0에는 ChristmasCore 경제·농사·낚시·NPC 거래 시스템과 겨울 농작물 6종·어종 6종·치장 16종·도구 스킨 10종·장식용 펫 4종의 리소스가 포함돼 있습니다. 첨부된 검수 기록에 따르면 2인 로컬 환경에서 주요 기능 일부를 확인했고, 전 품목 테스트 및 20인 부하 검수는 아직 남았습니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
+    var intro=el('section','box');intro.append(el('h2','','2026 크리스마스 반야생 경제 서버'),el('p','lead','최대 20명 이하 · 약 한 달간 운영하는 시즌 프로젝트 · Paper + 플러그인/Skript 우선'),el('p','','시즌 서버 v0.3.0에는 ChristmasCore 경제·농사·낚시·NPC 거래 시스템과 겨울 농작물 6종·어종 6종·치장 16종·장식용 펫 4종의 리소스가 포함돼 있습니다. 첨부된 검수 기록에 따르면 2인 로컬 환경에서 주요 기능 일부를 확인했고, 전 품목 테스트 및 20인 부하 검수는 아직 남았습니다.'),link('docs/SEASON_PLAN_2026.md','btn','최신 시즌 기획서 보기'));a.appendChild(intro);
     [['commands','편의 기능'],['mods','시즌 콘텐츠']].forEach(function(k){
       var s=el('section','box');s.append(el('h2','',k[1]),el('p','lead','현재 개발과 검수 상태를 구분해 공개합니다.'),mini(S[k[0]].cards),link('#'+k[0],'btn',k[1]+' 자세히 보기'));a.appendChild(s)});
     document.title=S.title+' · 진행현황';
@@ -205,7 +205,7 @@ footer p{margin:0 0 8px;max-width:48em}
           c.images.forEach(function(im){
             var f=el('figure','card '+(im.size||'m')),bt=el('button'),i=el('img');
             bt.type='button';bt.setAttribute('aria-label',im.caption+' 크게 보기');
-            i.src='assets/img/gallery/'+im.src;i.alt=im.alt||im.caption;i.loading='lazy';bt.appendChild(i);
+            i.src=/^https:\/\//.test(im.src)?im.src:'assets/img/gallery/'+im.src;i.alt=im.alt||im.caption;i.loading='lazy';bt.appendChild(i);
             bt.onclick=function(){var d=$('lb');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;d.querySelector('p').textContent=im.caption;d.showModal()};
             var cp=el('figcaption');cp.append(el('span','',im.caption),el('span','tag '+im.status,L[im.status]));f.append(bt,cp);grid.appendChild(f);
           });
