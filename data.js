@@ -3,7 +3,7 @@
 window.SITE = {
   title: "연말 크리스마스 서버",
   version: "Minecraft Java 1.21.11 · Paper · Java 21",
-  updated: "2026-12-10", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
+  updated: "2026-12-11", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
   statusLabel: { done: "확인 완료", review: "제작 파일 확인 · 추가 검수 전", planned: "예정" },
   progress: [
     { status: "done", items: ["문", "상자·보관함", "갑옷·장비", "무기·도구", "작업대", "대장장이 작업대", "화로", "용광로", "훈연기", "모루·숫돌", "통 v0.2", "책장 v0.5", "일반·영혼 랜턴 v0.2", "구리 랜턴 v0.1"] },
@@ -112,9 +112,10 @@ window.SITE = {
         { src: "season-ingame-v030.jpg", caption: "시즌 서버 v0.3.0 · 실제 로컬 플레이 화면 (산타 모자·얼음 곡괭이·눈사람 펫)", alt: "실제 게임 화면에서 산타 모자와 얼음 곡괭이, 꼬마 눈사람 펫을 착용한 플레이어", size: "l", status: "done" },
         { src: "season-crops-v030.png", caption: "겨울 농작물 6종 · 완성 아이템 및 성장 모델 미리보기", alt: "서리딸기·눈꽃 양배추·겨울무·설탕열매·겨울대파·별빛 완두", size: "l", status: "review" },
         { src: "season-fish-v030.png", caption: "겨울 어종 6종 · 완성 아이템", alt: "눈송이 송어·얼음 빙어·오로라 연어·크리스마스 잉어·서리 가자미·북극 은어", size: "l", status: "review" },
+        { src: "https://raw.githubusercontent.com/xx-xxn/christmas-server-workspace/main/plugins/WinterFishing/itemsadder/contents/winterfishing/textures/item/glacier_dragonfish.png", caption: "WinterFishing 1.3.0 · 빙하 용어 신규 텍스처", alt: "WinterFishing 최신 빙하 용어 픽셀 텍스처", size: "m", status: "review" },
+        { src: "https://raw.githubusercontent.com/xx-xxn/christmas-server-workspace/main/plugins/WinterFarming/itemsadder/contents/winterfarming/textures/item/aurora_berry.png", caption: "WinterFarming 2.1.6 · 오로라 열매 신규 텍스처", alt: "WinterFarming 최신 오로라 열매 픽셀 텍스처", size: "m", status: "review" },
         { src: "season-cosmetics-v030.png", caption: "치장 16종 · 머리·날개·가방·공중 장식 3D 모델 미리보기", alt: "서로 다른 모델을 가진 크리스마스 치장품 16종", size: "l", status: "review" },
         { src: "season-pets-v030.png", caption: "장식용 펫 4종 · 비전투 동행 모델", alt: "꼬마 눈사람·미니 순록·북극여우·선물 정령", size: "l", status: "review" },
-        { src: "season-tool-skins-v030.png", caption: "도구 스킨 10종 · 픽셀 아이템", alt: "겨울 테마의 곡괭이·도끼·삽·괭이·낚싯대·검 스킨", size: "l", status: "review" },
         { src: "season-utilities-v030.png", caption: "마을 귀환서 · 인벤토리 세이브권 · 무료 룰렛권", alt: "서버 생활과 이벤트에 사용하는 세 가지 신규 아이템", size: "l", status: "review" }
       ] }
     ]
@@ -138,7 +139,7 @@ window.SITE = {
       { title: "경제 · NPC 상점 4종", status: "review", text: "광물·농사·낚시·잡화 상점 구조와 눈꽃 코인 거래를 구현했습니다. 광물 상점에서 판매/구매 테스트를 확인했습니다.", open: "상점별 모든 품목 및 밸런스 검증은 별도입니다." },
       { title: "겨울 농작물 6종", status: "review", text: "서리딸기 등 겨울 작물 6종의 수확물·씨앗·성장 단계 모델이 포함됐습니다. 서리딸기는 심기, 4단계 성장, 재시작 후 복원, 수확을 테스트했습니다.", open: "나머지 5종의 개별 재배·성장 플레이는 추가 검수 대상입니다." },
       { title: "겨울 어종 6종", status: "review", text: "겨울 어종 여섯 종의 신규 아이템 텍스처·모델과 바닐라 낚시 성공 시 확률 등장 시스템을 포함했습니다.", open: "어종별 장기 어획률과 NPC 판매 경제는 추가 검증이 필요합니다." },
-      { title: "치장품 16종 · 도구 스킨 10종", status: "review", text: "머리·날개·가방·공중 장식 모델 16종과 도구 스킨 10종이 시즌 팩에 포함됩니다. 산타 모자 착용과 얼음 곡괭이 스킨 적용을 테스트했습니다. 손 소품은 없습니다.", open: "나머지 모델 착용·모든 자세·작업대 조합은 추가 검수 대상입니다." },
+      { title: "치장품 16종", status: "review", text: "머리·날개·가방·공중 장식 모델 16종이 시즌 팩에 포함됩니다. 산타 모자 착용을 테스트했습니다. 손 소품은 없습니다.", open: "나머지 모델 착용·모든 자세·작업대 조합은 추가 검수 대상입니다." },
       { title: "장식용 펫 4종", status: "review", text: "꼬마 눈사람·미니 순록·북극여우·선물 정령 모델과 플레이어 동행 시스템이 포함됐습니다. 꼬마 눈사람 착용을 2인 로컬 환경에서 확인했습니다.", open: "전 종의 위치 보정과 부하 검수는 추가로 필요합니다." },
       { title: "무료 크리스마스 룰렛 · 공동 트리 이벤트", status: "tested", text: "본인 무료 룰렛권 발급·1회 사용·재사용 방지와 공동 트리 등록·참여·중복 참여 방지를 확인했습니다.", open: "장기 이용과 실제 서버 인원 환경은 검수 예정입니다." },
       { title: "서버 최적화 · 월드 백업", status: "review", text: "테스트 서버 종료 후 백업/압축 해제 및 플레이어 데이터 복원을 검수했습니다. 서버 실행 중 백업 요청은 거부합니다.", open: "20인 동시 접속 부하, 드롭 아이템 정책과 운영 환경 검수는 미완료입니다." }
