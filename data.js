@@ -2,8 +2,8 @@
    status: "done" = 확인 완료 / "review" = 파일 검수 완료, 인게임 확인 전 / "planned" = 예정 */
 window.SITE = {
   title: "연말 크리스마스 서버",
-  version: "Minecraft Java 26.3 · Paper · Java 25",
-  updated: "2026-12-07", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
+  version: "Minecraft Java 1.21.11 · Paper · Java 21",
+  updated: "2026-12-10", /* 내용을 고칠 때마다 이 날짜(년-월-일)도 바꿔 주세요 */
   statusLabel: { done: "확인 완료", review: "제작 파일 확인 · 추가 검수 전", planned: "예정" },
   progress: [
     { status: "done", items: ["문", "상자·보관함", "갑옷·장비", "무기·도구", "작업대", "대장장이 작업대", "화로", "용광로", "훈연기", "모루·숫돌", "통 v0.2", "책장 v0.5", "일반·영혼 랜턴 v0.2", "구리 랜턴 v0.1"] },
@@ -11,12 +11,42 @@ window.SITE = {
     { status: "planned", items: ["나뭇잎", "카펫"] }
   ],
   /* 제공받은 현재 작업물 소개. 실제 ZIP 배포/검증 기능은 의도적으로 제공하지 않습니다. */
-  environment: "Minecraft Java 26.3 · Paper · Java 25",
+  environment: "Minecraft Java 1.21.11 · Paper · Java 21",
   workPackages: [
+    {
+      id: "wintershop",
+      category: "NPC · 경제",
+      title: "겨울시장",
+      version: "WinterNPC 1.1.0",
+      featured: true,
+      summary: "NPC의 카드형 상점에서 겨울 농작물과 어종을 거래하고, WinterEconomy에서 원 단위로 잔액을 처리합니다.",
+      highlights: ["구매 · 판매", "등급별 수확물", "수량 및 총액 확인"],
+      note: "격리 Paper 서버에서 대체 아이템 API로 거래와 실패 시 복원을 확인했습니다. 실제 ItemsAdder를 적용한 인게임 화면 검수는 남아 있습니다."
+    },
+    {
+      id: "winter-farm-fish",
+      category: "농사 · 낚시",
+      title: "겨울 농장과 낚시",
+      version: "WinterFarming 2.1.6 · WinterFishing 1.3.0",
+      featured: false,
+      summary: "겨울 작물 다섯 종과 수산물 열일곱 종을 ItemsAdder 외형으로 구현했습니다.",
+      highlights: ["작물 성장 0~3단계", "등급별 수확물 아이콘", "겨울 낚싯대와 수산물"],
+      note: "최신 작물 및 상점 연동의 전체 인게임 검수는 진행 전입니다."
+    },
+    {
+      id: "winter-pack-port",
+      category: "리소스팩",
+      title: "시즌 리소스팩 1.21.11 이식",
+      version: "Season 0.3.0 · 팩 형식 75.0",
+      featured: false,
+      summary: "26.3 원본의 크리스마스 블록·엔티티·GUI 외형을 Paper 1.21.11에서 사용하는 클라이언트 기준으로 옮겼습니다.",
+      highlights: ["엔티티 텍스처 경로 10개 수정", "커스텀 모델 참조 검사"],
+      note: "파일과 참조를 점검했습니다. 순정 클라이언트의 실제 렌더링은 검수 전입니다."
+    },
     {
       id: "season",
       category: "시즌 서버 기반",
-      title: "시즌 서버",
+      title: "시즌 서버 · 이전 26.3 빌드",
       version: "v0.3.0",
       featured: true,
       summary: "ChristmasCore 플러그인과 크리스마스 시즌 리소스팩으로 구성한 서버 기본 작업물입니다.",
