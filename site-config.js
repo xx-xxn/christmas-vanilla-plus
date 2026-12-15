@@ -2,11 +2,11 @@
 window.SERVER_CONFIG = {
   name: "눈빛마을",
   subtitle: "함께 만드는 크리스마스",
-  serverAddress: "", // 예: play.example.com
+  serverAddress: "x-mas.ggm.kr:20634", // 예: play.example.com
   minecraftVersion: "1.21.11", // 실제 배포팩 기준
   modpack: {
-    name: "크리스마스 서버 접속팩",
-    version: "",
-    downloadUrl: "" // 공개 HTTPS .mrpack 링크 또는 Modrinth 팩 페이지
+    name: "Christmas Client",
+    version: "1.0.0",
+    downloadUrl: "https://github.com/xx-xxn/christmas-vanilla-plus/raw/refs/heads/main/downloads/Christmas-Client-1.0.0.mrpack" // 공개 HTTPS .mrpack 링크 또는 Modrinth 팩 페이지
   }
 };
