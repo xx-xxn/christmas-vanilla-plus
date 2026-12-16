@@ -31,3 +31,7 @@ modpack: {
 - `wiki-data.js`의 `probability`: 어종별 겨울 추첨 확률과 작물 등급 확률 데이터입니다. 플러그인 설정을 변경하면 함께 갱신하세요.
 - `guide-extras.js`: 웹용 상점 거래 체험, 청크 구매 체험과 상세 확률 설명입니다. 실제 서버와 결제·소유권 연동은 하지 않습니다.
 - 상점 예시 가격은 체험용입니다. 실제 서버 가격으로 오인되지 않게 안내를 유지하세요.
+
+## 유저 명령어 안내
+
+player-commands.js의 PLAYER_COMMAND_GROUPS에서 분류·명령어·예시·설명을 수정합니다. 현재 WinterEconomy 1.0.2, WinterTPA 1.0.1, WinterIdentity 1.0.1, WinterHousingShare 1.0.0, WinterFishing 1.3.0 소스 기준입니다. TPA 답변은 /수락·/거절이며 /tpaccept·/tpdeny는 등록하지 않습니다.
