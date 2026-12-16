@@ -10,14 +10,14 @@ document.addEventListener('click',e=>{const loc=e.target.closest('[data-location
 
 // 합계 100%. 서버의 실제 설정은 운영자가 별도로 반영합니다.
 const CRATE_REWARDS = [
- {name:'황금 당근',english:'Golden Carrot',amount:'4개',chance:20},
- {name:'마을 귀환권',english:'Village Return Scroll',amount:'1장',chance:27},
- {name:'인벤토리·경험치 보호권',english:'Inventory Protection Scroll',amount:'1장',chance:16},
+ {name:'황금 당근',english:'Golden Carrot',amount:'4개',chance:25},
+ {name:'마을 귀환권',english:'Village Return Scroll',amount:'1장',chance:24.2},
+ {name:'인벤토리·경험치 보호권',english:'Inventory Protection Scroll',amount:'1장',chance:15},
  {name:'경험치 병',english:"Bottle o’ Enchanting",amount:'3개',chance:9.5},
  {name:'폭죽 · 비행 시간 3',english:'Firework Rocket · Flight Duration 3',amount:'5개',chance:25},
  {name:'수선 I 마법 부여 책',english:'Enchanted Book · Mending I',amount:'1권',chance:0.5},
- {name:'겉날개',english:'Elytra',amount:'1개',chance:2}
+ {name:'겉날개',english:'Elytra',amount:'1개',chance:0.8}
 ];
-function cratePage(){return heading('WINTER SUPPLY CRATE','겨울 보급 상자','상자 하나를 사용하면 아래 구성품 중 한 종류를 받아요.')+`<div class="note"><b>WinterVillage 1.2.3 기본 확률</b> · 서버에서 보상 확률을 따로 설정하면 실제 값이 달라질 수 있어요.</div><section class="panel"><h2>구성품과 획득 확률</h2><div class="table-scroll"><table id="crate-rewards"><thead><tr><th>보상</th><th>수량</th><th>확률</th></tr></thead><tbody>${CRATE_REWARDS.map(r=>`<tr><td>${esc(r.name)}<br><small class="muted">${esc(r.english)}</small></td><td>${r.amount}</td><td><b>${r.chance}%</b></td></tr>`).join('')}</tbody><tfoot><tr><th colspan="2">합계</th><th>100%</th></tr></tfoot></table></div></section><section class="panel"><h2>확률은 매 상자마다 적용돼요.</h2><p>상자마다 독립적으로 추첨하며, 일정 개수를 열면 반드시 특정 보상을 받는 방식은 아니에요. 겉날개 2%는 평균 약 50상자당 하나라는 뜻이며, 첫 상자에서 나올 수도 있어요.</p><p>귀환권의 이동 지점은 서버에 지정된 마을입니다. 섬세한 손길 책은 현재 구성에 포함되어 있지 않아요.</p></section>`}
+function cratePage(){return heading('WINTER SUPPLY CRATE','겨울 보급 상자','상자 하나를 사용하면 아래 구성품 중 한 종류를 받아요.')+`<div class="note"><b>눈빛마을 서버 설정 기준</b></div><section class="panel"><h2>구성품과 획득 확률</h2><div class="table-scroll"><table id="crate-rewards"><thead><tr><th>보상</th><th>수량</th><th>확률</th></tr></thead><tbody>${CRATE_REWARDS.map(r=>`<tr><td>${esc(r.name)}<br><small class="muted">${esc(r.english)}</small></td><td>${r.amount}</td><td><b>${r.chance}%</b></td></tr>`).join('')}</tbody><tfoot><tr><th colspan="2">합계</th><th>100%</th></tr></tfoot></table></div></section><section class="panel"><h2>확률은 매 상자마다 적용돼요.</h2><p>상자마다 독립적으로 추첨하며, 일정 개수를 열면 반드시 특정 보상을 받는 방식은 아니에요. 겉날개 0.8%는 평균 125상자당 하나라는 뜻이며, 첫 상자에서 나올 수도 있어요.</p><p>귀환권의 이동 지점은 서버에 지정된 마을입니다. 섬세한 손길 책은 현재 구성에 포함되어 있지 않아요.</p></section>`}
 
 function shaderGuide(){return `<section class="panel" id="shader-guide"><h2>셰이더는 취향에 맞게 골라요.</h2><p>셰이더는 필수가 아니에요. 접속팩에 넣어 둔 <b>Solas Shader · Photon · Complementary Reimagined</b> 3종 중에서 선택하거나, Modrinth에서 취향에 맞는 호환 셰이더팩을 추가해도 돼요.</p><ol><li>Modrinth App에서 서버 프로필의 콘텐츠 추가 기능으로 셰이더를 설치해요. 직접 받은 셰이더 ZIP은 해당 프로필의 <code>shaderpacks</code> 폴더에 압축을 풀지 않고 넣으면 돼요.</li><li>게임의 설정 → 비디오 설정 → 셰이더 팩에서 원하는 팩을 선택하고 적용해요. 메뉴 이름은 언어와 모드 버전에 따라 조금 다를 수 있어요.</li></ol><div class="note"><b>화면이 끊기거나 FPS가 낮다면</b><br>셰이더 품질과 그림자 해상도·거리를 낮춰 보세요. 그래도 느리면 셰이더를 끄고 플레이하면 화면 성능이 개선될 수 있어요. 셰이더 없이도 서버 콘텐츠를 즐길 수 있어요.</div></section>`}
