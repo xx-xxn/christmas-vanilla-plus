@@ -7,6 +7,6 @@ window.SERVER_CONFIG = {
   modpack: {
     name: "Christmas Client",
     version: "1.0.0",
-    downloadUrl: "https://xx-xxn.github.io/christmas-vanilla-plus/downloads/Christmas-Client-abc34279.mrpack" // 공개 HTTPS .mrpack 링크 또는 Modrinth 팩 페이지
+    downloadUrl: "https://xx-xxn.github.io/christmas-vanilla-plus/downloads/Christmas-Client-1.0.0-29b6a81c.mrpack" // 공개 HTTPS .mrpack 링크 또는 Modrinth 팩 페이지
   }
 };
